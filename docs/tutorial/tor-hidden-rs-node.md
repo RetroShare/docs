@@ -25,13 +25,26 @@ That is, you can offer a web server, SSH server, etc., without revealing your IP
 address to its users. In fact, because you don't use any public 
 address, you can run a hidden service from behind your firewall.  
 
-##RetroShare now bundled with Tor
+There are two ways to set up a Tor Hidden RetroShare Node:  
+
+ - **Easy Setup** (recommended): use the Tor that comes bundled with RetroShare 
+   (Version 0.6.5 and newer). No separate Tor installation or configuration is needed. 
+   See [Easy Setup](#easy-setup-retroshare-bundled-with-tor).  
+ - **Manual Setup** (advanced): use your own installed Tor and configure the 
+   Hidden Service yourself in the torrc file. Useful if you want full control over 
+   Tor, its ports and the Hidden Service directory. 
+   See [Manual Setup](#manual-setup-step-1-hidden-service-setup).  
+
+##Easy Setup: RetroShare bundled with Tor
 Since Version 0.6.5 RetroShare has the Tor Software bundled within it.
 The easiest option for running a single RetroShare instance using Tor is to select 
 the 'Hidden Node (over Tor)' from the 'Node Type' dropdown menu during Profile Setup
 ![select hidden node over tor](../img/tutorial/tor/rs_tor_setup_screen.png "Select Hidden Node over Tor")  
 
-##Hidden Service Setup  
+##Manual Setup, Step 1: Hidden Service Setup  
+Follow the Manual Setup only if you do not want to use the bundled Tor 
+described in [Easy Setup](#easy-setup-retroshare-bundled-with-tor).  
+
 ###Tor Installation
 This Guide requires to have Tor already installed on your System.  
 If not, please refer to the official Tor Documentation on how to install Tor.  
@@ -111,7 +124,7 @@ Service in the HiddenServiceDirectory.
         [ ok ] Starting tor daemon...done.
     root@laptop:/var/lib/tor# cd hidden_rs_revy/
     root@laptop:/var/lib/tor/hidden_rs_revy# ls
-        hostname  private_key
+        authorized_clients  hostname  hs_ed25519_public_key  hs_ed25519_secret_key
 
 The Hostname of your new Hidden Service will be available in the 
 file *hostname* just created in your Hidden Service Directory.  
@@ -119,68 +132,66 @@ file *hostname* just created in your Hidden Service Directory.
     root@laptop:/var/lib/tor/hidden_rs_revy# cat hostname  
         ld546kr3zr462z3p.onion
 
-##RetroShare Tor Setup  
+##Manual Setup, Step 2: RetroShare Tor Setup  
 
 For more details please also read [Create New User](../user-guide/first-steps/#create-new-profile) 
 for clearnet IPv4 Network Node.  
 
-![create hidden node](../img/tutorial/tor/create_new_profile.png "Create Hidden Node")  
+In the Profile Setup, tick **advanced options** and select the Node type 
+**Hidden node (Tor/I2P - Manually configured)**. Then enter the onion address of 
+your Hidden Service (the *hostname* from above) in the **Tor/I2P address** field 
+and the Hidden Service port in **Port**.  
+
+![create hidden node](../img/tutorial/tor/create_new_profile.png "Create Hidden Node (Tor/I2P - Manually configured)")  
 
 ###Network Configuration  
 Check your [Network Config](../user-guide/settings/#network). It should 
 look different to a normal setting. 
 
- - Hidden Node Indicator  
+ - Hidden Node Indicator: a green light with **[Hidden mode]** is shown  
  - DHT is disabled in [Network Mode](/user-guide/settings/#network-mode)  
-   Discovery is recommended, though also Darknet(Discovery & DHT are disabled) 
-   may be used.  
+   **Discovery On (recommended)** is the default, though also Darknet 
+   (Discovery & DHT are disabled) may be used.  
  - Local Address is locked to localhost (127.0.0.1)  
- - external Address is hidden  
- - Known / Previous IPs are disabled   
- - external IP Checks are disabled  
+ - External Address is hidden ("Hidden - See Config")  
+ - Known / Previous IPs and external IP Checks are not shown  
  
 <a href="../../img/tutorial/tor/network_config.png" target="_blank">![network config](../img/tutorial/tor/network_config.png "Network Config")</a>  
 <sub>click to enlarge</sub>  
 
 ###Hidden Service Configuration  
+Go to the **Hidden Service Configuration** tab in your Network settings. 
+It has the sub-tabs **Outgoing Manual Tor/I2P**, **Incoming** and **Automatic I2P**.  
+
 ####Outgoing Connections
- - Tor Socks Proxy
+ - Tor Socks Proxy  
    Your [Tor Socks Proxy](../tutorial/tor-hidden-rs-node/#outgoing-tor-proxy) 
-   is normally available at localhost and port 9050. 
- - The Indicator shows if the proxy is working. 
+   is normally available at 127.0.0.1 and port 9050.  
+ - The Indicator shows if the proxy is working ("Tor outgoing Okay").  
  - I2P Socks Proxy  
    I2P also creates a SOCKS Proxy, which can be used to connect to I2P 
    Hidden RetroShare Nodes.  
 
+<a href="../../img/tutorial/tor/hidden_service_config_outgoing.png" target="_blank">![Hidden Service Config Outgoing](../img/tutorial/tor/hidden_service_config_outgoing.png "Hidden Service Config - Outgoing Manual Tor/I2P")</a>  
+<sub>click to enlarge</sub>  
+
 ####Incoming Connections
- - Local Address
-   This Address is locked to 127.0.0.1
+ - Local Address  
+   This Address is locked to 127.0.0.1  
     - Local Port  
       The Port where RetroShare is listening  
  - Onion Address  
    Here you need to enter the Hostname which has been created by the Tor 
    [HiddenServiceDir](../tutorial/tor-hidden-rs-node/#configure-your-hidden-service).  
     - Onion Port  
-      The Port where the Hidden Service is listening
+      The Port where the Hidden Service is listening  
+ - Expected Configuration  
+   RetroShare shows the matching *HiddenServiceDir* and *HiddenServicePort* 
+   lines for your torrc, based on the ports you entered.  
+ - Use the **Test** button to check your settings. The Indicator shows 
+   "Tor incoming ok" when it is working.  
 
 For an easier usage, both ports should be used symmetrically.  
-   
-<a href="../../img/tutorial/tor/hidden_service_config.png" target="_blank">![Hidden Service Config](../img/tutorial/tor/hidden_service_config.png "Hidden Service Config")</a>  
+
+<a href="../../img/tutorial/tor/hidden_service_config_incoming.png" target="_blank">![Hidden Service Config Incoming](../img/tutorial/tor/hidden_service_config_incoming.png "Hidden Service Config - Incoming")</a>  
 <sub>click to enlarge</sub>
-##Tor Proxy Usage  
-
-###Normal Nodes
-Normal Nodes may also use Tor Socks Proxy for outgoing connections 
-to Hidden Services.  
-
-![Alice Incoming & Outgoing Connection](../img/tutorial/tor/alice_in_out.png "Alice Incoming & Outgoing Connections")  
-<sub>Outgoing Tor Connections and Incoming&Outgoing TCP Connections</sub>
-
-###Hidden Nodes
-Outgoing connections are always routed through the local Tor Socks Proxy to .onion addresses. 
-All Traffic is routed inside the Tor Network. Hidden Nodes cannot connect 
-to IPv4/Normal Nodes, because Tor-Exit nodes are not used. 
-Though the other way Normal Nodes can reach Hidden Nodes through Tor Socks Proxy. 
-
-![Revy Incoming Connections](../img/tutorial/tor/revy_out.png "Revy Incoming Connections")  
-<sub>Tor connections incoming and outgoing from and to Hidden Nodes.</sub>
