@@ -51,6 +51,11 @@ From <https://github.com/defnax/RsWiki>
 Backgammon game plugin
 From <https://github.com/defnax/backgammon>
 
+## retroGames
+
+Multiplayer card games
+From <https://github.com/defnax/retroGames>
+
 ## FriendsMap
 FriendMap for RetroShare using a local GeoIP database. Displays a globe with the location of your friends on it.
 
