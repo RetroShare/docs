@@ -63,19 +63,40 @@ For detailed explanation of shared directories click [here](settings/#directorie
 ![network nat settings](../img/settings/network/nat_mode.png "Nat Mode")  
 
  - Automatic (UPnP)
-   The UPnP (Universal Plug and Play) protocol is supported by most home adsl/cable routers. With UPnP RetroShare can open itself a port at the Router to be able to listen for incoming connections.
+   The UPnP (Universal Plug and Play) protocol is supported by most home DSL/cable routers. With UPnP RetroShare opens a port on the router by itself, so it can accept incoming connections.
+   On many routers UPnP is switched off by default. Turn it on in the router settings (on a FRITZ!Box for example: allow the device to open ports on its own) or use *Manually Forwarded Port*.
  - Firewalled
-   Lorem Ipsum
+   Choose this if your node cannot be reached from the Internet, for example when no port can be opened on the router, or you are behind a company or university firewall.
+   RetroShare then only makes outgoing connections. You can still connect to friends who are reachable, and with *DHT* and *Relay* (see [Relay](#relay)) you can often reach friends who are firewalled too. Connections are fastest and most reliable when at least one side can accept incoming connections.
  - Manually Forwarded Port
-   In your Home Router is normally an option to open Ports on their firewall. This allow others to reach your Node from the Internet. 
+   Most home routers have an option to forward (open) a port in their firewall. Forward the RetroShare port (TCP and UDP) to the local address of the computer running RetroShare. This allows your friends to reach your node from the Internet.
+   Enter the same port as *Internal Port* and *External Port* below.
+
+#####Does your Internet provider allow port forwarding?
+
+Opening a port on your router only helps if your router has its **own public IPv4 address**. Whether it has one depends on your Internet provider and your contract:
+
+ - **Normal IPv4 or "Dual Stack" connection:** your router gets a public IPv4 address. UPnP and port forwarding work.
+ - **DS-Lite (Dual-Stack Lite):** common on cable and fibre connections (for example in Germany). Your router only gets IPv6 from the provider. IPv4 traffic is sent through a tunnel and shares a public IPv4 address with many other customers at the provider. **IPv4 port forwarding does not work**, because the port would have to be opened at the provider, not at your router.
+ - **CGNAT (Carrier-Grade NAT):** used by many mobile (LTE/5G) and some DSL providers. Same problem as DS-Lite: you share one public IPv4 address with other customers, so **IPv4 port forwarding does not work**.
+
+How to check: compare the *External Address* shown by your router (or below in RetroShare) with what a website such as "what is my IP" shows. If they are different, or the router's address starts with `100.64.` to `100.127.` or `10.`, you are behind CGNAT/DS-Lite. On a FRITZ!Box, **Internet** → **Online Monitor** shows "DS-Lite" if you have it.
+
+If you are behind DS-Lite or CGNAT:
+
+ - Ask your provider for a public IPv4 address or a "Dual Stack" connection. Many providers offer this, sometimes for free on request, sometimes for a fee or only with a business contract.
+ - Use **IPv6**. With DS-Lite you still get a real IPv6 address, and friends who also have IPv6 can reach you directly. For IPv6 you don't forward a port but allow incoming connections for the port in the router's IPv6 firewall.
+ - Set NAT to **Firewalled** and keep *DHT* enabled. You will still be able to connect to friends who are reachable.
+ - Use friends as **relays** (see [Relay](#relay)).
+ - Run a **Tor** or **I2P** hidden node (see the tutorials [Tor Hidden Node](../tutorial/tor-hidden-rs-node.md) and [I2P Hidden Node](../tutorial/i2p-hidden-rs-node.md)). Hidden nodes don't need any open port.
 
 ####Local Address  
  - Displays your Local LAN Address, for example: 192.168.1.55
- - Internal Port on your RetroShare Node. Acceptable Port Range from 10 to 65335. Normally Ports below 1024 are reserved by your system. If possible, keep internal and external Port the same. 
+ - Internal Port on your RetroShare Node. Acceptable Port Range from 10 to 65535. Normally Ports below 1024 are reserved by your system. If possible, keep internal and external Port the same. 
 
 ####External Address  
  - Displays the external address, your public IPv4. 
- - External Port. The port where your Router is Port Forwarding to your RetroShare Node. Acceptable Port Range from 10 to 65335. Normally Ports below 1024 are reserved by your system. 
+ - External Port. The port where your Router is Port Forwarding to your RetroShare Node. Acceptable Port Range from 10 to 65535. Normally Ports below 1024 are reserved by your system. 
 
 ####Dynamic DNS  
  - Dynamic DNS (DDNS or DynDNS) is a method of automatically updating a domain for non-static IP addresses. The router can update the DynDNS Provider everytime the external IP Address has changed. And Point the Domain back to your IP.  
