@@ -35,7 +35,7 @@ Source: <https://github.com/RetroShare/RetroChess>
 <a href="../img/tutorial/plugins/retrochess.png" target="_blank">![RetroChess screenshot](../img/tutorial/plugins/retrochess.png "RetroChess")</a>
 
 
-# Additional Plugins
+## Additional Plugins
 
 ## RetroGit
 RetroGit is a decentralized Git collaboration plugin for RetroShare.
@@ -50,11 +50,15 @@ RetroShare wiki plugin
 
 From <https://github.com/defnax/RsWiki>
 
+<a href="../img/tutorial/plugins/rswiki.png" target="_blank">![RsWiki screenshot](../img/tutorial/plugins/rswiki.png "RsWiki")</a>
+
 ## Backgammon
 
 Backgammon game plugin
 
 From <https://github.com/defnax/backgammon>
+
+<a href="../img/tutorial/plugins/Backagammon.png" target="_blank">![Backgammon screenshot](../img/tutorial/plugins/Backagammon.png "Backgammon")</a>
 
 ## retroGames
 
