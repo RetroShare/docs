@@ -32,6 +32,8 @@ RetroChess lets you play a game of chess against a friend.
 
 Source: <https://github.com/RetroShare/RetroChess>
 
+<a href="../img/tutorial/plugins/retrochess.png" target="_blank">![RetroChess screenshot](../img/tutorial/plugins/retrochess.png "RetroChess")</a>
+
 
 # Additional Plugins
 
@@ -39,6 +41,8 @@ Source: <https://github.com/RetroShare/RetroChess>
 RetroGit is a decentralized Git collaboration plugin for RetroShare.
 
 From <https://github.com/defnax/retroGit>
+
+<a href="../img/tutorial/plugins/retrogit.png" target="_blank">![RetroGit screenshot](../img/tutorial/plugins/retrogit.png "RetroGit")</a>
 
 ## RsWiki
 
@@ -56,6 +60,8 @@ From <https://github.com/defnax/backgammon>
 
 Multiplayer card games
 From <https://github.com/defnax/retroGames>
+
+<a href="../img/tutorial/plugins/retrogames.png" target="_blank">![retroGames screenshot](../img/tutorial/plugins/retrogames.png "retroGames")</a>
 
 ## FriendsMap
 FriendMap for RetroShare using a local GeoIP database. Displays a globe with the location of your friends on it.
