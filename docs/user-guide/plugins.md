@@ -28,7 +28,7 @@ Restart RetroShare, enabling the plugin when asked. You can change settings in O
 
 ## RetroChess
 
-RetroChess lets you play a game of chess against a friend.
+RetroChess lets you play chess with friends, contacts, or identities.
 
 Source: <https://github.com/RetroShare/RetroChess>
 
@@ -46,7 +46,7 @@ From <https://github.com/defnax/retroGit>
 
 ## RsWiki
 
-RetroShare wiki plugin
+RsWiki lets you create and share collaborative wiki pages with your RetroShare contacts.
 
 From <https://github.com/defnax/RsWiki>
 
@@ -54,14 +54,14 @@ From <https://github.com/defnax/RsWiki>
 
 ## Backgammon
 
-Backgammon game plugin
+Backgammon lets you play the classic board game with your RetroShare contacts.
 From <https://github.com/defnax/backgammon>
 
 <a href="../img/tutorial/plugins/Backagammon.png" target="_blank">![Backgammon screenshot](../img/tutorial/plugins/Backagammon.png "Backgammon")</a>
 
 ## retroGames
 
-Multiplayer card games
+retroGames lets you play multiplayer card games with your RetroShare contacts.
 From <https://github.com/defnax/retroGames>
 
 <a href="../img/tutorial/plugins/retrogames.png" target="_blank">![retroGames screenshot](../img/tutorial/plugins/retrogames.png "retroGames")</a>
