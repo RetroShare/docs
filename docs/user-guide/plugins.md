@@ -52,12 +52,6 @@ From <https://github.com/defnax/RsWiki>
 
 <a href="../img/tutorial/plugins/rswiki.png" target="_blank">![RsWiki screenshot](../img/tutorial/plugins/rswiki.png "RsWiki")</a>
 
-## Backgammon
-
-Backgammon lets you play the classic board game with your RetroShare contacts.
-From <https://github.com/defnax/backgammon>
-
-<a href="../img/tutorial/plugins/Backagammon.png" target="_blank">![Backgammon screenshot](../img/tutorial/plugins/Backagammon.png "Backgammon")</a>
 
 ## retroGames
 
@@ -66,20 +60,44 @@ From <https://github.com/defnax/retroGames>
 
 <a href="../img/tutorial/plugins/retrogames.png" target="_blank">![retroGames screenshot](../img/tutorial/plugins/retrogames.png "retroGames")</a>
 
+
+## Lua4RS
+Run Lua scripts inside RetroShare to do different tasks.
+
+From <https://github.com/sehraf/Lua4RS>
+
+
+## BlueChat
+BlueChat a RetroShare plugin for secure group chat between distant identities.
+
+From https://github.com/defnax/BlueChat
+
+
+## CumulativeStats
+The CumulativeStats plugin adds a graphical page for viewing RetroShare traffic statistics
+
+From https://github.com/RetroShare/CumululativeStats
+
+
+## Backgammon
+
+Backgammon lets you play the classic board game with your RetroShare contacts.
+From <https://github.com/defnax/backgammon>
+
+<a href="../img/tutorial/plugins/Backagammon.png" target="_blank">![Backgammon screenshot](../img/tutorial/plugins/Backagammon.png "Backgammon")</a>
+
+
 ## FriendsMap
 FriendMap for RetroShare using a local GeoIP database. Displays a globe with the location of your friends on it.
 
 From <https://github.com/RetroShare/FriendsMap>
+
 
 ## QtPaint
 Paint plugin for RetroShare chat rooms.
 
 From <https://github.com/RetroShare/QtPaint>
 
-## Lua4RS
-Run Lua scripts inside RetroShare to do different tasks.
-
-From <https://github.com/sehraf/Lua4RS>
 
 ## Discord Bridge
 Bridges RetroShare and Discord.
