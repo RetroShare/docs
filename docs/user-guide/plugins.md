@@ -28,7 +28,7 @@ Restart RetroShare, enabling the plugin when asked. You can change settings in O
 
 ## RetroChess
 
-RetroChess lets you play chess with friends, contacts, or identities.
+RetroChess lets you play chess with friends, contacts, or identities. It also includes [Backgammon](#backgammon).
 
 Source: <https://github.com/RetroShare/RetroChess>
 
@@ -56,6 +56,7 @@ From <https://github.com/defnax/RsWiki>
 ## retroGames
 
 retroGames lets you play multiplayer card games with your RetroShare contacts.
+
 From <https://github.com/defnax/retroGames>
 
 <a href="../img/tutorial/plugins/retrogames.png" target="_blank">![retroGames screenshot](../img/tutorial/plugins/retrogames.png "retroGames")</a>
@@ -66,22 +67,31 @@ Run Lua scripts inside RetroShare to do different tasks.
 
 From <https://github.com/sehraf/Lua4RS>
 
+<a href="../img/tutorial/plugins/lua4rs.png" target="_blank">![Lua4RS screenshot](../img/tutorial/plugins/lua4rs.png "Lua4RS")</a>
+
 
 ## BlueChat
-BlueChat a RetroShare plugin for secure group chat between distant identities.
+BlueChat is a RetroShare plugin for secure group chat between distant identities.
 
-From https://github.com/defnax/BlueChat
+From <https://github.com/defnax/BlueChat>
+
+<a href="../img/tutorial/plugins/bluechat.png" target="_blank">![BlueChat screenshot](../img/tutorial/plugins/bluechat.png "BlueChat")</a>
 
 
 ## CumulativeStats
-The CumulativeStats plugin adds a graphical page for viewing RetroShare traffic statistics
+The CumulativeStats plugin adds a graphical page for viewing RetroShare traffic statistics.
 
-From https://github.com/RetroShare/CumululativeStats
+From <https://github.com/RetroShare/CumululativeStats>
+
+<a href="../img/tutorial/plugins/cumulativestats.png" target="_blank">![CumulativeStats screenshot](../img/tutorial/plugins/cumulativestats.png "CumulativeStats")</a>
 
 
 ## Backgammon
 
 Backgammon lets you play the classic board game with your RetroShare contacts.
+
+**Note:** Backgammon is now also included in [RetroChess](#retrochess), so if you have RetroChess installed you don't need this plugin separately.
+
 From <https://github.com/defnax/backgammon>
 
 <a href="../img/tutorial/plugins/Backagammon.png" target="_blank">![Backgammon screenshot](../img/tutorial/plugins/Backagammon.png "Backgammon")</a>
