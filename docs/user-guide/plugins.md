@@ -44,6 +44,12 @@ From <https://github.com/defnax/retroGit>
 
 <a href="../img/tutorial/plugins/retrogit.png" target="_blank">![RetroGit screenshot](../img/tutorial/plugins/retrogit.png "RetroGit")</a>
 
+## BugShare
+
+BugShare is a bug tracker for RetroShare. Collect bugs, tasks and ideas in projects, and work on them together with your friends, without a server. Together with [RetroGit](#retrogit), it also shows the commits that belong to an issue.
+
+From <https://github.com/RetroShare/BugShare>
+
 ## RsWiki
 
 RsWiki lets you create and share collaborative wiki pages with your RetroShare contacts.
@@ -103,10 +109,14 @@ FriendMap for RetroShare using a local GeoIP database. Displays a globe with the
 From <https://github.com/RetroShare/FriendsMap>
 
 
-## QtPaint
-Paint plugin for RetroShare chat rooms.
+## RetroPaint
+RetroPaint (formerly QtPaint) adds a paint button to the chat bar of RetroShare chat rooms, so you can draw or edit a picture and send it to the room.
 
-From <https://github.com/RetroShare/QtPaint>
+From <https://github.com/RetroShare/RetroPaint>
+
+<a href="../../img/tutorial/plugins/retropaint.png" target="_blank">![RetroPaint screenshot](../img/tutorial/plugins/retropaint.png "RetroPaint")</a>
+
+**Note:** If you used the plugin under its old name, delete the old QtPaint file (`QtPaint.dll`, `libQtPaint.dll` or `libQtPaint.so`) from your `extensions6` folder.
 
 
 ## Discord Bridge
